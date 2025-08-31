@@ -1,4 +1,3 @@
-// Simple fetch wrapper for our API
 export type Product = { id: string; name: string; price: number };
 export type OrderItem = { productId: string; quantity: number };
 export type Order = {

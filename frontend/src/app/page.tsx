@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import ProductList from "../components/ProductList";
 import OrdersList from "../components/OrdersList";
@@ -39,7 +38,7 @@ export default function Page() {
     await load();
     alert("Order created");
   };
-  console.log("products", products);
+
   return (
     <main style={{ maxWidth: 900, margin: "20px auto", padding: 16 }}>
       <h1>DDD Orders Demo</h1>

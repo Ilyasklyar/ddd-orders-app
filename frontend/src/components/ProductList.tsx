@@ -1,6 +1,6 @@
 "use client";
-import { Product } from "../lib/api";
 import { useState } from "react";
+import { Product } from "../lib/api";
 
 type Props = {
   products: Product[];
@@ -11,7 +11,6 @@ type Props = {
 };
 
 export default function ProductList({ products, onSubmit }: Props) {
-  // Local state for simple cart
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [customerId, setCustomerId] = useState("cust-001");
 
@@ -21,12 +20,9 @@ export default function ProductList({ products, onSubmit }: Props) {
   );
 
   const updateQty = (id: string, val: number) => {
-    console.log("id", id);
-    console.log("val", val);
-
     setQuantities((q) => ({ ...q, [id]: Math.max(0, Math.floor(val) || 0) }));
   };
-  console.log("vvvv", quantities);
+
   const submit = () => {
     const items = Object.entries(quantities)
       .filter(([_, q]) => q > 0)
