@@ -2,8 +2,8 @@ import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import {
   CreateOrderUseCase,
   CreateOrderCommand,
-} from '../../application/orders/create-order.usecase';
-import { ListOrdersUseCase } from '../../application/orders/list-orders.usecase';
+} from '../application/create-order.usecase';
+import { ListOrdersUseCase } from '../application/list-orders.usecase';
 import {
   IsArray,
   IsNotEmpty,
@@ -14,22 +14,13 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
-// Request DTOs with validation — stay at the edge (controller layer)
 class CreateItemDTO {
-  @IsString()
-  @IsNotEmpty()
-  productId!: string;
-
-  @IsInt()
-  @Min(1)
-  quantity!: number;
+  @IsString() @IsNotEmpty() productId!: string;
+  @IsInt() @Min(1) quantity!: number;
 }
 
 class CreateOrderDTO {
-  @IsString()
-  @IsNotEmpty()
-  customerId!: string;
-
+  @IsString() @IsNotEmpty() customerId!: string;
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CreateItemDTO)
@@ -46,7 +37,7 @@ export class OrdersController {
   @Get()
   @HttpCode(200)
   async list() {
-    return await this.listOrders.execute();
+    return this.listOrders.execute();
   }
 
   @Post()
@@ -54,11 +45,8 @@ export class OrdersController {
   async create(@Body() body: CreateOrderDTO) {
     const cmd: CreateOrderCommand = {
       customerId: body.customerId,
-      items: body.items.map((i) => ({
-        productId: i.productId,
-        quantity: i.quantity,
-      })),
+      items: body.items,
     };
-    return await this.createOrder.execute(cmd);
+    return this.createOrder.execute(cmd);
   }
 }

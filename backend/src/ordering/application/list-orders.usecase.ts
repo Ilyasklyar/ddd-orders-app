@@ -1,4 +1,4 @@
-import { IOrderRepository } from '../../domain/order/order.repository';
+import { IOrderRepository } from '../domain/order.repository';
 
 export type OrderListItemDTO = {
   id: string;
@@ -9,7 +9,6 @@ export type OrderListItemDTO = {
 
 export class ListOrdersUseCase {
   constructor(private readonly orderRepo: IOrderRepository) {}
-
   async execute(): Promise<OrderListItemDTO[]> {
     const orders = await this.orderRepo.findAll();
     return orders.map((o) => ({

@@ -1,8 +1,4 @@
-// In-memory implementation for products. Seeds a small catalog.
-import {
-  IProductRepository,
-  ProductDTO,
-} from '../../domain/product/product.repository';
+import { IProductRepository, ProductDTO } from '../domain/product.repository';
 
 export class InMemoryProductRepository implements IProductRepository {
   private products: ProductDTO[] = [

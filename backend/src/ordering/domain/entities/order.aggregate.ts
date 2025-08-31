@@ -1,11 +1,8 @@
-// Aggregate Root: Order.
-// Holds OrderItemVOs and domain behavior (e.g., add items, compute totals).
-
 import { OrderItemVO } from '../value-objects/order-item.vo';
 
 export type OrderStatus = 'CREATED' | 'PAID' | 'CANCELLED';
 
-export class Order {
+export class OrderAggregate {
   private _status: OrderStatus = 'CREATED';
   private _items: OrderItemVO[] = [];
 
@@ -31,29 +28,27 @@ export class Order {
   }
 
   addItem(item: OrderItemVO) {
-    // Simple rule: merge quantities for the same product
     const idx = this._items.findIndex((i) => i.productId === item.productId);
     if (idx >= 0) {
       const existing = this._items[idx];
-      const merged = new OrderItemVO(
+      this._items[idx] = new OrderItemVO(
         existing.productId,
         existing.quantity + item.quantity,
       );
-      this._items[idx] = merged;
     } else {
       this._items.push(item);
     }
-  }
-
-  cancel() {
-    if (this._status === 'PAID')
-      throw new Error('Paid order cannot be cancelled');
-    this._status = 'CANCELLED';
   }
 
   markPaid() {
     if (this._status !== 'CREATED')
       throw new Error('Only CREATED orders can be paid');
     this._status = 'PAID';
+  }
+
+  cancel() {
+    if (this._status === 'PAID')
+      throw new Error('Paid order cannot be cancelled');
+    this._status = 'CANCELLED';
   }
 }

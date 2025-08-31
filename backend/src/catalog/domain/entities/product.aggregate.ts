@@ -1,11 +1,8 @@
-// A simple Product entity (no framework imports)
-// In DDD, Entities have identity and lifecycle.
-
-export class Product {
+export class ProductAggregate {
   constructor(
     private readonly _id: string,
     private _name: string,
-    private _price: number, // minor simplification: price as number
+    private _price: number,
   ) {
     if (!_id) throw new Error('Product id is required');
     if (!_name) throw new Error('Product name is required');
